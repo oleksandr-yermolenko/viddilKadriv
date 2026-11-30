@@ -1,67 +1,102 @@
 ﻿using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace viddilKadriv
 {
     public partial class StaffReductionForm : Form
     {
-        DataTable employeeTable;
-        DataTable filteredTable;
+        private readonly DataTable employeeTable;
+        private readonly DataTable filteredTable;
 
         public StaffReductionForm(DataTable employeeTable)
         {
             InitializeComponent();
             this.employeeTable = employeeTable;
+            filteredTable = employeeTable.Clone();
+            if (!filteredTable.Columns.Contains("Reason"))
+            {
+                filteredTable.Columns.Add("Reason", typeof(string));
+            }
             employeeDataGrid.DataSource = filteredTable;
+            ApplyLocalization();
+        }
+
+        private void ApplyLocalization()
+        {
+            Text = Localization.T("ReductionFormTitle");
+            label1.Text = Localization.T("ReductionFormHeader");
+            SaveList.Text = Localization.T("BtnSaveList");
+            fileToolStripMenuItem.Text = Localization.T("MenuTemplates");
+            GetOrder.Text = Localization.T("MenuOrder");
+            GetMessage.Text = Localization.T("MenuMessage");
+
+            lastNameDataGridViewTextBoxColumn.HeaderText = Localization.T("ColLastName");
+            firstNameDataGridViewTextBoxColumn.HeaderText = Localization.T("ColFirstName");
+            fatherNameDataGridViewTextBoxColumn.HeaderText = Localization.T("ColFatherName");
+            dateOfBirthDataGridViewTextBoxColumn.HeaderText = Localization.T("ColDateOfBirth");
+            genderDataGridViewTextBoxColumn.HeaderText = Localization.T("ColGender");
+            statusDataGridViewTextBoxColumn.HeaderText = Localization.T("ColStatus");
+            salaryDataGridViewTextBoxColumn.HeaderText = Localization.T("ColSalaryFull");
+            experienceDataGridViewTextBoxColumn.HeaderText = Localization.T("ColExperience");
+            benefitsDataGridViewTextBoxColumn.HeaderText = Localization.T("ColBenefits");
+            Reason.HeaderText = Localization.T("ColReason");
         }
 
         private void StaffReductionForm_Load(object sender, EventArgs e)
         {
             DateTime today = DateTime.Today;
+            filteredTable.Clear();
 
             foreach (DataRow row in employeeTable.Rows)
             {
-                DateTime dateOfBirth = DateTime.Parse(row["DateOfBirth"].ToString());
+                if (!DateTime.TryParse(row["DateOfBirth"]?.ToString(), out DateTime dateOfBirth))
+                {
+                    continue;
+                }
+
+                if (!int.TryParse(row["Experience"]?.ToString(), out int experience))
+                {
+                    continue;
+                }
+
                 int age = today.Year - dateOfBirth.Year;
                 if (dateOfBirth > today.AddYears(-age))
                 {
                     age--;
                 }
-                
 
-                int experience = int.Parse(row["Experience"].ToString());
-                string gender = row["Gender"].ToString();
-                string benefits = row["Benefits"].ToString();
+                string genderUk = Localization.TranslateGender(row["Gender"]?.ToString(), AppLanguage.Ukrainian);
+                string benefitsUk = Localization.TranslateBenefits(row["Benefits"]?.ToString(), AppLanguage.Ukrainian);
 
-                if (Reduce(age, experience, gender, benefits))
+                string? reason = null;
+                if (Reduce(age, experience, genderUk, benefitsUk))
                 {
-                    row["Reason"] = "Пенсійний вік";
-                    filteredTable.Rows.Add(row);
+                    reason = Localization.T("ReasonRetirement");
                 }
-                else if (Reduce(age + 3, experience + 3, gender, benefits))
+                else if (Reduce(age + 3, experience + 3, genderUk, benefitsUk))
                 {
-                    row["Reason"] = "Передпенсійний вік";
-                    filteredTable.Rows.Add(row);
+                    reason = Localization.T("ReasonPreRetirement");
+                }
+
+                if (reason != null)
+                {
+                    filteredTable.ImportRow(row);
+                    filteredTable.Rows[filteredTable.Rows.Count - 1]["Reason"] = reason;
                 }
             }
 
+            Localization.TranslateTableData(filteredTable, Localization.CurrentLanguage);
             employeeDataGrid.DataSource = filteredTable;
             if (filteredTable.Rows.Count == 0)
             {
-                MessageBox.Show("У таблиці немає працівників для скорочення", "Інформація", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Localization.T("MsgNoReductionCandidates"), Localization.T("Info"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
-        private bool Reduce(int age, int experience, string gender, string benefits)
+        private static bool Reduce(int age, int experience, string gender, string benefits)
         {
             return (age >= 60 && experience >= 30) ||
                    (age >= 63 && experience >= 20 && experience < 30) ||
@@ -82,63 +117,64 @@ namespace viddilKadriv
         {
             if (filteredTable.Rows.Count == 0)
             {
-                MessageBox.Show("Ваша таблиця пуста!");
+                MessageBox.Show(Localization.T("MsgTableEmpty"));
                 return;
             }
 
-            SaveFileDialog saveFileDialog = new SaveFileDialog();
-            saveFileDialog.Filter = "JSON файли (*.json)|*.json|Усі файли (*.*)|*.*";
-            saveFileDialog.Title = "Збереження списку";
+            using SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = Localization.T("JsonFilter");
+            saveFileDialog.Title = Localization.T("DialogSaveListTitle");
             if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
-                string json = JsonConvert.SerializeObject(filteredTable);
-                File.WriteAllText(saveFileDialog.FileName, json);
-                MessageBox.Show("Файл успішно збережено!", "Інформація", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                try
+                {
+                    string json = JsonConvert.SerializeObject(filteredTable, Formatting.Indented);
+                    File.WriteAllText(saveFileDialog.FileName, json);
+                    MessageBox.Show(Localization.T("MsgFileSaved"), Localization.T("Info"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(Localization.T("MsgFileSaveError", ex.Message), Localization.T("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private static void SaveTemplate(string templateFileName, string dialogTitle, string defaultFileName)
+        {
+            string documentsFolder = Path.Combine(Application.StartupPath, "Documents");
+            string templateFilePath = Path.Combine(documentsFolder, templateFileName);
+            if (!File.Exists(templateFilePath))
+            {
+                MessageBox.Show(Localization.T("MsgFileNotFound"), Localization.T("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            using SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = Localization.T("WordFilter");
+            saveFileDialog.Title = dialogTitle;
+            saveFileDialog.FileName = defaultFileName;
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    File.Copy(templateFilePath, saveFileDialog.FileName, true);
+                    MessageBox.Show(Localization.T("MsgFileSaved"), Localization.T("Success"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(Localization.T("MsgFileSaveError", ex.Message), Localization.T("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
         private void GetOrder_Click(object sender, EventArgs e)
         {
-            string documentsFolder = Path.Combine(Application.StartupPath, "Documents");
-            string templateFilePath = Path.Combine(documentsFolder, "Order.docx");
-            if (File.Exists(templateFilePath))
-            {
-                SaveFileDialog saveFileDialog = new SaveFileDialog();
-                saveFileDialog.Filter = "Word Documents|*.docx|All Files|*.*";
-                saveFileDialog.Title = "Збереження зразку наказу про звільнення";
-                saveFileDialog.FileName = "Наказ про звільнення зразок.docx";
-                if (saveFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    File.Copy(templateFilePath, saveFileDialog.FileName, true);
-                    MessageBox.Show("Файл успішно збережено!", "Успіх", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }
-            else
-            {
-                MessageBox.Show("Файл не знайдено", "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            SaveTemplate("Order.docx", Localization.T("DialogOrderTitle"), Localization.T("DefaultOrderFileName"));
         }
 
         private void GetMessage_Click(object sender, EventArgs e)
         {
-            string documentsFolder = Path.Combine(Application.StartupPath, "Documents");
-            string templateFilePath = Path.Combine(documentsFolder, "Message.docx");
-            if (File.Exists(templateFilePath))
-            {
-                SaveFileDialog saveFileDialog = new SaveFileDialog();
-                saveFileDialog.Filter = "Word Documents|*.docx|All Files|*.*";
-                saveFileDialog.Title = "Збереження зразку повідомлення про скорочення";
-                saveFileDialog.FileName = "Повідомлення про скорочення зразок.docx";
-                if (saveFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    File.Copy(templateFilePath, saveFileDialog.FileName, true);
-                    MessageBox.Show("Файл успішно збережено!", "Успіх", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }
-            else
-            {
-                MessageBox.Show("Файл не знайдено", "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            SaveTemplate("Message.docx", Localization.T("DialogMessageTitle"), Localization.T("DefaultMessageFileName"));
         }
     }
 }

@@ -103,6 +103,7 @@
             // 
             // GenderComboBox
             // 
+            GenderComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             GenderComboBox.FormattingEnabled = true;
             GenderComboBox.Items.AddRange(new object[] { "Чоловік", "Жінка" });
             GenderComboBox.Location = new Point(416, 217);

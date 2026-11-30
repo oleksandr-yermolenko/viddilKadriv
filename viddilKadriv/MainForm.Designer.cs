@@ -118,7 +118,7 @@
             saveToolStripMenuItem.Name = "saveToolStripMenuItem";
             saveToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.S;
             saveToolStripMenuItem.Size = new Size(275, 26);
-            saveToolStripMenuItem.Text = "Зберегти ";
+            saveToolStripMenuItem.Text = "Зберегти";
             saveToolStripMenuItem.Click += saveToolStripMenuItem_Click;
             // 
             // toolStripSeparator1
@@ -161,6 +161,7 @@
             // 
             employeeDataGrid.AllowUserToAddRows = false;
             employeeDataGrid.AllowUserToDeleteRows = false;
+            employeeDataGrid.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             employeeDataGrid.AutoGenerateColumns = false;
             employeeDataGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             employeeDataGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -362,7 +363,7 @@
             MinimumSize = new Size(1300, 700);
             Name = "MainForm";
             Text = "Відділ кадрів";
-            FormClosed += MainForm_FormClosed;
+            FormClosing += MainForm_FormClosing;
             Load += MainForm_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

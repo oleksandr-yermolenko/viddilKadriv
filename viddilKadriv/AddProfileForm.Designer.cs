@@ -115,7 +115,6 @@
             BenefitsCheckedListBox.Location = new Point(417, 629);
             BenefitsCheckedListBox.Margin = new Padding(3, 4, 3, 4);
             BenefitsCheckedListBox.Name = "BenefitsCheckedListBox";
-            BenefitsCheckedListBox.SelectionMode = SelectionMode.None;
             BenefitsCheckedListBox.Size = new Size(463, 136);
             BenefitsCheckedListBox.TabIndex = 61;
             // 
@@ -131,6 +130,7 @@
             // 
             // GenderComboBox
             // 
+            GenderComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             GenderComboBox.FormattingEnabled = true;
             GenderComboBox.Items.AddRange(new object[] { "Чоловік", "Жінка" });
             GenderComboBox.Location = new Point(417, 223);

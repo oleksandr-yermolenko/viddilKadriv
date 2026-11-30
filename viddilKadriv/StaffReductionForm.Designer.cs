@@ -133,7 +133,7 @@
             // salaryDataGridViewTextBoxColumn
             // 
             salaryDataGridViewTextBoxColumn.DataPropertyName = "Salary";
-            salaryDataGridViewTextBoxColumn.HeaderText = "Заробітня плата";
+            salaryDataGridViewTextBoxColumn.HeaderText = "Заробітна плата";
             salaryDataGridViewTextBoxColumn.MinimumWidth = 6;
             salaryDataGridViewTextBoxColumn.Name = "salaryDataGridViewTextBoxColumn";
             salaryDataGridViewTextBoxColumn.ReadOnly = true;
