@@ -45,23 +45,61 @@ namespace viddilKadriv
             BenefitsCheckedListBox.Items.AddRange(Localization.GetBenefitOptions());
         }
 
+        private string GetFieldValue(string columnName)
+        {
+            if (row.DataBoundItem is DataRowView rowView && rowView.Row.Table.Columns.Contains(columnName))
+            {
+                return rowView[columnName]?.ToString() ?? string.Empty;
+            }
+
+            foreach (DataGridViewColumn column in row.DataGridView?.Columns.Cast<DataGridViewColumn>() ?? Enumerable.Empty<DataGridViewColumn>())
+            {
+                if (column.DataPropertyName == columnName)
+                {
+                    return row.Cells[column.Index].Value?.ToString() ?? string.Empty;
+                }
+            }
+
+            return string.Empty;
+        }
+
+        private void SetFieldValue(string columnName, string value)
+        {
+            if (row.DataBoundItem is DataRowView rowView && rowView.Row.Table.Columns.Contains(columnName))
+            {
+                rowView[columnName] = value;
+                return;
+            }
+
+            foreach (DataGridViewColumn column in row.DataGridView?.Columns.Cast<DataGridViewColumn>() ?? Enumerable.Empty<DataGridViewColumn>())
+            {
+                if (column.DataPropertyName == columnName)
+                {
+                    row.Cells[column.Index].Value = value;
+                    return;
+                }
+            }
+        }
+
         private void EditProfileForm_Load(object sender, EventArgs e)
         {
-            FirstNameLine.Text = row.Cells[0].Value?.ToString() ?? string.Empty;
-            LastNameLine.Text = row.Cells[1].Value?.ToString() ?? string.Empty;
-            FatherNameLine.Text = row.Cells[2].Value?.ToString() ?? string.Empty;
+            FirstNameLine.Text = GetFieldValue("FirstName");
+            LastNameLine.Text = GetFieldValue("LastName");
+            FatherNameLine.Text = GetFieldValue("FatherName");
 
-            if (DateTime.TryParse(row.Cells[3].Value?.ToString(), out DateTime dateOfBirth))
+            if (Localization.TryParseDate(GetFieldValue("DateOfBirth"), out DateTime dateOfBirth) &&
+                dateOfBirth >= DateOfBirthPicker.MinDate &&
+                dateOfBirth <= DateOfBirthPicker.MaxDate)
             {
                 DateOfBirthPicker.Value = dateOfBirth;
             }
 
-            GenderComboBox.SelectedItem = Localization.TranslateGender(row.Cells[4].Value?.ToString(), Localization.CurrentLanguage);
-            StatusLine.Text = row.Cells[5].Value?.ToString() ?? string.Empty;
-            SalaryLine.Text = row.Cells[6].Value?.ToString() ?? string.Empty;
-            ExperienceLine.Text = row.Cells[7].Value?.ToString() ?? string.Empty;
+            GenderComboBox.SelectedItem = Localization.TranslateGender(GetFieldValue("Gender"), Localization.CurrentLanguage);
+            StatusLine.Text = GetFieldValue("Status");
+            SalaryLine.Text = GetFieldValue("Salary");
+            ExperienceLine.Text = GetFieldValue("Experience");
 
-            string benefits = Localization.TranslateBenefits(row.Cells[8].Value?.ToString(), Localization.CurrentLanguage);
+            string benefits = Localization.TranslateBenefits(GetFieldValue("Benefits"), Localization.CurrentLanguage);
             if (!string.IsNullOrWhiteSpace(benefits) && benefits != Localization.T("None"))
             {
                 string[] benefitsArray = benefits.Split(new[] { ", " }, StringSplitOptions.RemoveEmptyEntries);
@@ -147,17 +185,22 @@ namespace viddilKadriv
                 }
             }
 
-            row.Cells[0].Value = firstName;
-            row.Cells[1].Value = lastName;
-            row.Cells[2].Value = fatherName;
-            row.Cells[3].Value = dateOfBirth;
-            row.Cells[4].Value = GenderComboBox.SelectedItem.ToString();
-            row.Cells[5].Value = status;
-            row.Cells[6].Value = salary.ToString("N2");
-            row.Cells[7].Value = experience.ToString();
-            row.Cells[8].Value = BenefitsCheckedListBox.CheckedItems.Count == 0
+            SetFieldValue("FirstName", firstName);
+            SetFieldValue("LastName", lastName);
+            SetFieldValue("FatherName", fatherName);
+            SetFieldValue("DateOfBirth", dateOfBirth);
+            SetFieldValue("Gender", GenderComboBox.SelectedItem.ToString() ?? string.Empty);
+            SetFieldValue("Status", status);
+            SetFieldValue("Salary", salary.ToString("N2"));
+            SetFieldValue("Experience", experience.ToString());
+            SetFieldValue("Benefits", BenefitsCheckedListBox.CheckedItems.Count == 0
                 ? Localization.T("None")
-                : string.Join(", ", BenefitsCheckedListBox.CheckedItems.Cast<string>());
+                : string.Join(", ", BenefitsCheckedListBox.CheckedItems.Cast<string>()));
+
+            if (row.DataBoundItem is DataRowView rowView)
+            {
+                rowView.EndEdit();
+            }
 
             Close();
         }

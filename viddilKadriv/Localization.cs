@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.Linq;
 
 namespace viddilKadriv
@@ -240,6 +241,28 @@ namespace viddilKadriv
             }
 
             return value;
+        }
+
+        public static bool TryParseDate(string? value, out DateTime date)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                date = default;
+                return false;
+            }
+
+            if (DateTime.TryParse(value, out date))
+            {
+                return true;
+            }
+
+            string[] formats = { "dd.MM.yyyy", "d.M.yyyy", "yyyy-MM-dd", "MM/dd/yyyy", "M/d/yyyy" };
+            return DateTime.TryParseExact(
+                value.Trim(),
+                formats,
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out date);
         }
 
         public static void TranslateTableData(DataTable table, AppLanguage target)

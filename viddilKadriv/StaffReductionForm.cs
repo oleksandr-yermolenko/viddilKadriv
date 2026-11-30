@@ -52,7 +52,7 @@ namespace viddilKadriv
 
             foreach (DataRow row in employeeTable.Rows)
             {
-                if (!DateTime.TryParse(row["DateOfBirth"]?.ToString(), out DateTime dateOfBirth))
+                if (!Localization.TryParseDate(row["DateOfBirth"]?.ToString(), out DateTime dateOfBirth))
                 {
                     continue;
                 }

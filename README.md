@@ -2,6 +2,10 @@
 
 # HR Department (Відділ кадрів)
 
+[![Build](https://github.com/oleksandr-yermolenko/viddilKadriv/actions/workflows/build.yml/badge.svg)](https://github.com/oleksandr-yermolenko/viddilKadriv/actions/workflows/build.yml)
+[![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/8.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A desktop application built with **C# / Windows Forms (.NET 8)** for managing company employee records and generating staff reduction lists based on retirement and pre-retirement criteria.
 
 Originally created as a first-year university coursework project (KhNURE, 2024), later debugged, polished, and localized.
@@ -56,6 +60,10 @@ dotnet run --project viddilKadriv
 - **Visual Studio 2022+:** open `viddilKadriv.sln` and press `F5`.
 - **VS Code:** install the **C# Dev Kit** extension, open the repository root, and press `F5` or run `dotnet run --project viddilKadriv`.
 
+### Try with Sample Data
+
+Open `examples/sample-employees.json` via **File → Open (`Ctrl+O`)** to immediately test search, editing, live UA/EN switching, and the Staff Reduction report (includes retirement-age, pre-retirement, and benefit-eligible employees).
+
 ## Document Templates (Optional)
 
 To enable **Templates → Dismissal order / Reduction notice** in the Staff Reduction window, place your `.docx` templates next to the compiled executable:
@@ -91,6 +99,9 @@ bin/Debug/net8.0-windows/Documents/
 
 ```text
 viddilKadriv/
+├── .github/workflows/build.yml     # GitHub Actions CI build (windows-latest)
+├── examples/sample-employees.json  # Sample dataset for quick testing
+├── LICENSE                         # MIT License
 ├── viddilKadriv.sln
 ├── README.md
 ├── README.uk.md

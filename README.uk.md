@@ -2,6 +2,10 @@
 
 # Відділ кадрів
 
+[![Build](https://github.com/oleksandr-yermolenko/viddilKadriv/actions/workflows/build.yml/badge.svg)](https://github.com/oleksandr-yermolenko/viddilKadriv/actions/workflows/build.yml)
+[![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/8.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Десктопний застосунок на **C# / Windows Forms (.NET 8)** для ведення обліку працівників підприємства та формування списків на скорочення штату за пенсійними й передпенсійними підставами.
 
 Перша курсова робота (ХНУРЕ, 2024), оновлена, виправлена та доповнена двомовним інтерфейсом.
@@ -56,6 +60,10 @@ dotnet run --project viddilKadriv
 - **Visual Studio 2022+:** відкрийте `viddilKadriv.sln` і натисніть `F5`.
 - **VS Code:** встановіть розширення **C# Dev Kit**, відкрийте кореневу папку репозиторію та натисніть `F5` або виконайте `dotnet run --project viddilKadriv`.
 
+### Швидка перевірка на тестових даних
+
+Відкрийте `examples/sample-employees.json` через **Файл → Відкрити існуючий (`Ctrl+O`)** — у файлі вже є набір працівників для перевірки пошуку, редагування, перемикання мов UA/EN та вікна «Скорочення штату» (включно з пенсійним, передпенсійним віком та пільгами).
+
 ## Шаблони документів (опціонально)
 
 Для роботи пунктів меню **«Шаблони → Наказ / Повідомлення»** у вікні скорочення штату покладіть файли-шаблони поруч із зібраним `.exe`:
@@ -91,6 +99,9 @@ bin/Debug/net8.0-windows/Documents/
 
 ```text
 viddilKadriv/
+├── .github/workflows/build.yml     # GitHub Actions CI-збірка (windows-latest)
+├── examples/sample-employees.json  # Тестовий набір працівників
+├── LICENSE                         # Ліцензія MIT
 ├── viddilKadriv.sln
 ├── README.md
 ├── README.uk.md

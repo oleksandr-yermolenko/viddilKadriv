@@ -165,7 +165,7 @@
             employeeDataGrid.AutoGenerateColumns = false;
             employeeDataGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             employeeDataGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            employeeDataGrid.Columns.AddRange(new DataGridViewColumn[] { firstNameDataGridViewTextBoxColumn, lastNameDataGridViewTextBoxColumn, fatherNameDataGridViewTextBoxColumn, dateOfBirthDataGridViewTextBoxColumn, genderDataGridViewTextBoxColumn, statusDataGridViewTextBoxColumn, salaryDataGridViewTextBoxColumn, experienceDataGridViewTextBoxColumn, benefitsDataGridViewTextBoxColumn });
+            employeeDataGrid.Columns.AddRange(new DataGridViewColumn[] { lastNameDataGridViewTextBoxColumn, firstNameDataGridViewTextBoxColumn, fatherNameDataGridViewTextBoxColumn, dateOfBirthDataGridViewTextBoxColumn, genderDataGridViewTextBoxColumn, statusDataGridViewTextBoxColumn, salaryDataGridViewTextBoxColumn, experienceDataGridViewTextBoxColumn, benefitsDataGridViewTextBoxColumn });
             employeeDataGrid.DataSource = employeeBindingSource1;
             employeeDataGrid.Location = new Point(16, 99);
             employeeDataGrid.Margin = new Padding(3, 4, 3, 4);

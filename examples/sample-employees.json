@@ -1,0 +1,74 @@
+[
+  {
+    "FirstName": "Тарас",
+    "LastName": "Шевченко",
+    "FatherName": "Григорович",
+    "DateOfBirth": "09.03.1981",
+    "Gender": "Чоловік",
+    "Status": "Головний копірайтер",
+    "Salary": "35000",
+    "Experience": "15",
+    "Benefits": "Відсутні",
+    "Reason": ""
+  },
+  {
+    "FirstName": "Симон",
+    "LastName": "Петлюра",
+    "FatherName": "Васильович",
+    "DateOfBirth": "22.05.1979",
+    "Gender": "Чоловік",
+    "Status": "Інтерв'юєр",
+    "Salary": "25000",
+    "Experience": "20",
+    "Benefits": "Учасник/ця ліквідації наслідків аварії на Чорнобильській АЕС",
+    "Reason": ""
+  },
+  {
+    "FirstName": "Пітер",
+    "LastName": "Дінклейдж",
+    "FatherName": "Джонович",
+    "DateOfBirth": "11.06.1969",
+    "Gender": "Чоловік",
+    "Status": "Актор",
+    "Salary": "40000",
+    "Experience": "40",
+    "Benefits": "Хворий/а на гіпофізарний нанізм",
+    "Reason": ""
+  },
+  {
+    "FirstName": "Тайсон",
+    "LastName": "Ф'юрі",
+    "FatherName": "Джонович",
+    "DateOfBirth": "12.09.1988",
+    "Gender": "Чоловік",
+    "Status": "Охоронець",
+    "Salary": "20000",
+    "Experience": "14",
+    "Benefits": "Багатодітні мати/батько",
+    "Reason": ""
+  },
+  {
+    "FirstName": "Лариса",
+    "LastName": "Косач-Квітка",
+    "FatherName": "Петрівна",
+    "DateOfBirth": "19.07.1971",
+    "Gender": "Жінка",
+    "Status": "Перекладач",
+    "Salary": "25000",
+    "Experience": "30",
+    "Benefits": "Інвалідність з дитинства",
+    "Reason": ""
+  },
+  {
+    "FirstName": "Світлана",
+    "LastName": "Олексієнко",
+    "FatherName": "Анатоліївна",
+    "DateOfBirth": "03.08.1968",
+    "Gender": "Жінка",
+    "Status": "Секретар",
+    "Salary": "18500",
+    "Experience": "30",
+    "Benefits": "Відсутні",
+    "Reason": ""
+  }
+]
